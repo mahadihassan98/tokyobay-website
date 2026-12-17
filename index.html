@@ -383,19 +383,42 @@
     </div>
     <div class="route-card" aria-hidden="true">
       <h3 class="en">JAPAN ⇄ BANGLADESH</h3>
-      <svg class="route-svg" viewBox="0 0 420 190" fill="none">
-        <path d="M52 148 C 150 40, 280 40, 368 118" stroke="#3fd6bd" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
-        <path d="M368 150 C 280 190, 140 190, 54 168" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" opacity=".85"/>
-        <g transform="translate(196,38) rotate(24)">
+      <svg class="route-svg" viewBox="0 0 420 252" fill="none" role="img" aria-label="বাংলাদেশ ও জাপানের মানচিত্রের মধ্যে পার্সেল রুট">
+        <defs>
+          <linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0e9f74"/><stop offset="1" stop-color="#006a4e"/>
+          </linearGradient>
+          <linearGradient id="jpFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e05260"/><stop offset="1" stop-color="#b02a37"/>
+          </linearGradient>
+        </defs>
+        <!-- flight paths (under the maps) -->
+        <path d="M79 98 Q 220 -6, 364 126" stroke="#3fd6bd" stroke-width="2.6" stroke-dasharray="7 8" stroke-linecap="round"/>
+        <path d="M364 126 Q 218 228, 79 98" stroke="#f2c14e" stroke-width="2.6" stroke-dasharray="7 8" stroke-linecap="round" opacity=".9"/>
+        <!-- Bangladesh -->
+        <path d=" M43.0 148.1L37.7 120.5L39.8 116.3L34.3 114.3L34.7 109.0L30.1 102.1L34.3 84.6L18.9 78.5L15.6 74.4L19.0 66.0L23.4 67.0L27.1 58.1L40.4 56.0L35.5 49.3L28.4 47.9L17.2 37.7L26.7 23.7L24.8 18.0L37.1 27.1L40.8 27.1L39.6 23.5L42.2 22.5L46.6 31.3L51.5 34.3L56.3 34.3L59.5 28.2L63.6 36.1L63.9 55.0L80.0 59.0L122.9 58.6L134.5 66.3L127.6 67.0L124.3 80.7L118.3 86.9L104.7 89.9L99.3 102.5L103.4 118.7L106.5 115.9L111.4 122.3L115.0 120.2L119.7 101.7L128.1 101.8L134.6 130.9L138.4 171.0L130.4 167.1L127.2 169.5L130.2 186.0L123.0 174.8L118.0 140.6L116.1 142.2L107.7 125.1L100.7 132.2L93.5 133.5L85.2 119.0L84.4 104.5L83.1 109.5L75.5 108.5L84.0 114.0L79.9 128.9L84.7 140.3L74.4 155.8L70.2 154.1L73.8 146.2L67.1 150.1L66.1 147.5L67.9 137.3L65.1 139.5L63.3 151.3L56.8 157.6L54.6 142.8L55.0 153.3L51.1 158.9L46.1 157.1ZM99.0 145.7L96.1 147.8L97.0 135.7ZM109.8 139.7L105.9 137.0L107.1 132.9ZM89.0 148.2L82.0 148.9L86.4 141.3L81.7 126.5L86.2 127.2L91.4 136.7ZM120.3 165.1L117.9 164.4L117.8 159.3L120.3 160.0Z" fill="url(#bdFill)" stroke="rgba(255,255,255,.45)" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Japan -->
+        <path d=" M397.7 40.0L404.9 42.0L410.3 37.9L408.3 42.6L408.4 44.7L410.0 48.4L414.0 47.5L406.6 51.5L398.9 52.7L394.5 57.4L392.9 61.7L381.7 55.8L378.1 56.1L374.6 58.2L372.4 56.0L370.5 56.0L369.3 58.7L376.0 63.7L374.8 64.4L372.0 63.6L369.8 66.7L366.9 67.1L367.5 62.6L365.3 58.9L365.5 55.8L370.1 52.0L369.8 48.4L375.9 49.6L377.8 48.6L378.0 44.9L380.0 41.1L380.9 36.3L381.1 33.9L379.5 29.4L380.2 26.9L382.4 25.8L390.1 34.4ZM295.0 147.7L299.2 147.7L297.9 151.1L300.8 151.3L300.4 152.7L301.7 154.7L298.9 159.3L296.3 170.2L294.1 169.9L294.3 171.7L291.0 174.2L291.8 171.6L291.1 168.4L291.7 167.1L290.7 167.0L289.9 168.6L290.2 172.5L287.0 171.4L286.6 170.2L287.8 169.7L288.0 168.2L286.9 166.5L287.0 163.2L288.6 161.9L290.6 157.8L289.5 157.4L289.8 155.6L287.3 152.1L286.4 152.8L286.8 155.4L288.1 155.4L288.2 156.9L285.8 156.2L283.5 158.3L284.0 156.7L282.8 153.3L285.3 155.4L282.0 151.5L282.2 150.4L284.1 150.6L284.0 149.4L288.4 147.4L289.3 145.3L291.2 144.4L293.1 145.0ZM320.8 141.0L323.1 141.3L323.9 145.5L321.0 147.7L319.4 151.3L317.6 149.3L314.9 148.6L312.1 150.2L309.6 155.5L308.2 156.4L306.9 156.3L307.4 154.9L305.7 154.7L305.1 153.3L305.8 150.9L305.0 149.5L301.9 150.4L306.9 146.8L309.3 142.7L311.3 144.3L314.5 143.5L314.7 141.1L317.5 140.1ZM376.6 68.1L378.4 67.8L378.2 74.8L381.2 79.2L382.8 84.3L382.7 88.1L382.1 91.3L380.1 92.7L379.2 94.9L378.6 98.5L375.6 99.2L374.4 101.2L374.8 111.7L372.6 115.7L371.3 120.8L373.7 126.0L370.3 128.2L369.5 131.5L366.0 134.4L365.0 133.8L365.2 130.4L367.4 127.4L365.3 126.7L363.8 129.2L364.6 130.8L364.0 131.9L362.4 130.3L360.5 130.6L357.7 137.2L356.6 136.5L356.9 133.7L357.7 133.1L356.2 132.1L355.1 132.5L351.9 137.5L346.7 136.8L342.8 137.7L344.5 135.7L341.9 135.1L341.5 136.4L341.4 133.0L340.7 132.9L338.5 136.7L341.3 139.2L341.1 140.3L336.8 141.8L333.5 148.1L331.7 148.9L329.7 148.2L327.1 143.6L326.8 140.7L329.4 137.3L323.9 135.8L319.9 136.3L317.6 138.2L310.9 140.5L304.2 140.3L302.8 145.3L299.5 143.1L292.8 143.9L292.6 141.0L293.6 139.6L296.4 139.4L309.1 128.2L317.7 128.2L327.4 125.8L328.7 128.0L331.5 128.2L333.3 127.2L334.9 125.5L334.2 123.3L334.7 122.0L339.8 115.6L340.0 110.9L341.0 109.0L344.9 107.6L345.0 108.4L341.4 111.7L342.4 114.6L344.3 115.4L346.4 113.4L353.0 110.7L357.6 104.3L361.8 101.2L365.0 93.7L367.2 86.0L366.6 83.7L364.5 83.0L366.7 79.5L366.4 75.3L368.9 73.6L369.8 69.6L371.7 70.0L372.7 73.7L374.2 72.6L375.7 73.2L376.7 69.9L373.1 70.5L373.1 69.4L374.2 66.8Z" fill="url(#jpFill)" stroke="rgba(255,255,255,.45)" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- planes -->
+        <g transform="translate(206,42) rotate(18)">
           <path d="M0 10 34 0 22 26 15 15 0 10Z" fill="#ffffff"/>
           <path d="M15 15 34 0" stroke="#0b6e8c" stroke-width="1.6"/>
         </g>
-        <circle cx="52" cy="148" r="9" fill="#f2c14e"/>
-        <circle cx="52" cy="148" r="16" stroke="#f2c14e" stroke-opacity=".45" stroke-width="2"/>
-        <circle cx="368" cy="118" r="9" fill="#3fd6bd"/>
-        <circle cx="368" cy="118" r="16" stroke="#3fd6bd" stroke-opacity=".45" stroke-width="2"/>
-        <text x="52" y="182" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Anek Bangla,sans-serif">ঢাকা</text>
-        <text x="368" y="152" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Anek Bangla,sans-serif">জাপান</text>
+        <g transform="translate(236,182) rotate(198) scale(.82)">
+          <path d="M0 10 34 0 22 26 15 15 0 10Z" fill="#f2c14e"/>
+          <path d="M15 15 34 0" stroke="#8a6410" stroke-width="1.6"/>
+        </g>
+        <!-- city dots -->
+        <circle cx="79" cy="98" r="15" stroke="#f2c14e" stroke-opacity=".55" stroke-width="2"/>
+        <circle cx="79" cy="98" r="6.5" fill="#f2c14e" stroke="#0a2540" stroke-width="1.6"/>
+        <circle cx="364" cy="126" r="15" stroke="#3fd6bd" stroke-opacity=".55" stroke-width="2"/>
+        <circle cx="364" cy="126" r="6.5" fill="#ffffff" stroke="#0a2540" stroke-width="1.6"/>
+        <!-- labels -->
+        <text x="79" y="80" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Anek Bangla,sans-serif" stroke="#0a2540" stroke-width="3.5" paint-order="stroke">ঢাকা</text>
+        <text x="352" y="108" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Anek Bangla,sans-serif" stroke="#0a2540" stroke-width="3.5" paint-order="stroke">টোকিও</text>
+        <text x="77" y="222" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" font-family="Anek Bangla,sans-serif">বাংলাদেশ</text>
+        <text x="349" y="222" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" font-family="Anek Bangla,sans-serif">জাপান</text>
+        <text x="210" y="224" text-anchor="middle" fill="#b9d2de" font-size="21" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">⇄</text>
       </svg>
       <p class="route-note">দুই দিকেই নিয়মিত শিপমেন্ট — তারিখ নিচে দেখুন</p>
     </div>
