@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Bay Carry Express — জাপান ↔ বাংলাদেশ পার্সেল সার্ভিস</title>
+<meta name="description" content="জাপান থেকে বাংলাদেশ ও বাংলাদেশ থেকে জাপান পার্সেল পাঠান। রেট ১,৫০০ টাকা/কেজি। বুকিং দিন অনলাইনে।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2540;
+    --navy-2:#0d3054;
+    --teal:#0e9f8a;
+    --teal-dark:#0b7d6c;
+    --gold:#d9a62e;
+    --gold-light:#f2c14e;
+    --ink:#14232e;
+    --muted:#5a6b76;
+    --bg:#f4f7f9;
+    --card:#ffffff;
+    --line:#e3ebef;
+    --red:#c0392b;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(10,37,64,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Anek Bangla","Plus Jakarta Sans",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{font-family:"Plus Jakarta Sans","Anek Bangla",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,37,64,.96);
+    backdrop-filter:blur(8px);
+    color:#fff;
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    background:linear-gradient(135deg,var(--teal),#0b6e8c);
+    display:grid;place-items:center;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .brand-name{font-weight:800;font-size:1.02rem;line-height:1.2;letter-spacing:.2px;white-space:nowrap}
+  .brand-sub{font-size:.78rem;color:#b9d2de;line-height:1.2}
+  .header-cta{
+    flex:0 0 auto;
+    background:var(--gold);color:#231a02;font-weight:700;
+    padding:9px 18px;border-radius:999px;font-size:.95rem;
+    box-shadow:0 4px 14px rgba(217,166,46,.35);
+  }
+  .header-cta:active{transform:translateY(1px)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(700px 340px at 85% -60px, rgba(14,159,138,.45), transparent 65%),
+      radial-gradient(560px 300px at -10% 110%, rgba(217,166,46,.28), transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 62%,#0b3b4d 100%);
+    color:#fff;
+    padding:52px 0 58px;
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22);
+    padding:5px 14px;border-radius:999px;
+    font-size:.86rem;font-weight:600;color:#d8ecf3;
+    margin-bottom:18px;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-light)}
+  h1{font-size:2.55rem;line-height:1.28;font-weight:800;letter-spacing:.2px}
+  h1 .gold{color:var(--gold-light)}
+  h1 .teal{color:#3fd6bd}
+  .hero p.lead{margin-top:16px;font-size:1.12rem;color:#cfe0ea;max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 26px;border-radius:999px;font-weight:700;font-size:1.02rem;
+    border:none;cursor:pointer;font-family:inherit;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#231a02;box-shadow:0 8px 22px rgba(217,166,46,.38)}
+  .btn-wa{background:#22b358;color:#fff;box-shadow:0 8px 22px rgba(34,179,88,.35)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .hero-stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .hero-stats .num{font-size:1.5rem;font-weight:800;color:#fff;line-height:1.2}
+  .hero-stats .lbl{font-size:.85rem;color:#a9c4d3}
+
+  .route-card{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:22px;
+    padding:26px 24px 20px;
+  }
+  .route-card h3{font-size:.95rem;font-weight:700;color:#b9d2de;letter-spacing:.4px;margin-bottom:14px}
+  .route-svg{width:100%;height:auto;display:block}
+  .route-note{font-size:.9rem;color:#cfe0ea;margin-top:12px;text-align:center}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+  .sec-kicker{
+    display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:1.6px;
+    color:var(--teal-dark);text-transform:uppercase;margin-bottom:8px;
+  }
+  .sec-head h2{font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .sec-head p{color:var(--muted);margin-top:8px}
+
+  /* Shipment cards */
+  .ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ship-card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:26px 26px 22px;position:relative;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .ship-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--teal),#0b6e8c)}
+  .ship-card.gold-edge::before{background:linear-gradient(180deg,var(--gold-light),var(--gold))}
+  .ship-route{font-size:1.18rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ship-route .arrow{color:var(--teal);font-weight:800}
+  .ship-date{margin-top:8px;font-size:1.55rem;font-weight:800;color:var(--ink)}
+  .ship-date small{font-size:.95rem;font-weight:600;color:var(--muted)}
+  .ship-note{margin-top:8px;color:var(--muted);font-size:.98rem}
+  .ship-note strong{color:var(--red);font-weight:700}
+
+  /* Price cards */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .price-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 24px;text-align:center;position:relative;
+  }
+  .price-card.featured{
+    background:linear-gradient(165deg,var(--navy),var(--navy-2));
+    color:#fff;border-color:transparent;
+    transform:translateY(-8px);
+  }
+  .price-tag{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--gold);color:#231a02;font-size:.8rem;font-weight:800;
+    padding:3px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .price-icon{
+    width:56px;height:56px;margin:2px auto 14px;border-radius:16px;
+    background:#e8f5f2;display:grid;place-items:center;
+  }
+  .featured .price-icon{background:rgba(255,255,255,.12)}
+  .price-card h3{font-size:1.12rem;font-weight:800;color:var(--navy)}
+  .featured h3{color:#fff}
+  .price-amount{font-size:2rem;font-weight:800;color:var(--teal-dark);margin-top:8px;line-height:1.25}
+  .featured .price-amount{color:var(--gold-light)}
+  .price-amount small{font-size:1rem;font-weight:700;color:var(--muted)}
+  .featured .price-amount small{color:#b9d2de}
+  .price-card ul{list-style:none;margin-top:14px;text-align:left;font-size:.97rem;color:var(--muted)}
+  .featured ul{color:#cfe0ea}
+  .price-card li{padding:5px 0 5px 26px;position:relative}
+  .price-card li::before{
+    content:"✓";position:absolute;left:2px;top:5px;
+    color:var(--teal);font-weight:800;
+  }
+  .featured li::before{color:var(--gold-light)}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow);position:relative;
+  }
+  .step-num{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--teal),#0b6e8c);
+    color:#fff;font-weight:800;font-size:1.1rem;
+    display:grid;place-items:center;margin-bottom:14px;
+    box-shadow:0 6px 16px rgba(14,159,138,.35);
+  }
+  .step h3{font-size:1.06rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .step p{font-size:.96rem;color:var(--muted)}
+
+  /* Rules */
+  .rules-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+  .rules-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px 28px 22px;
+  }
+  .rules-card h3{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .rules-card ul{list-style:none}
+  .rules-card li{padding:6px 0 6px 30px;position:relative;color:#33454f}
+  .rules-card li.no::before{
+    content:"✕";position:absolute;left:2px;top:6px;color:var(--red);font-weight:800;
+  }
+  .rules-card li.yes::before{
+    content:"✓";position:absolute;left:2px;top:6px;color:var(--teal);font-weight:800;
+  }
+  .trust-card{
+    background:linear-gradient(165deg,#0b3b4d,var(--navy));
+    color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:28px;
+  }
+  .trust-card h3{font-size:1.15rem;font-weight:800;margin-bottom:12px;color:var(--gold-light)}
+  .trust-card p{color:#d8ecf3;font-size:.99rem;margin-bottom:12px}
+  .trust-card p:last-child{margin-bottom:0}
+
+  /* Booking */
+  .booking{
+    margin-top:56px;
+    background:
+      radial-gradient(600px 280px at 90% -40px, rgba(14,159,138,.4), transparent 65%),
+      linear-gradient(160deg,var(--navy),#0b3b4d);
+    border-radius:26px;
+    padding:44px 40px;
+    color:#fff;
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;
+    box-shadow:0 24px 50px rgba(10,37,64,.28);
+  }
+  .booking h2{font-size:1.9rem;font-weight:800;line-height:1.3}
+  .booking .lead{color:#cfe0ea;margin-top:12px}
+  .booking-points{list-style:none;margin-top:22px}
+  .booking-points li{padding:6px 0 6px 30px;position:relative;color:#e6f2f7}
+  .booking-points li::before{content:"✓";position:absolute;left:2px;color:var(--gold-light);font-weight:800}
+  .booking-alt{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+  form{
+    background:#fff;border-radius:20px;padding:28px;color:var(--ink);
+    box-shadow:0 16px 40px rgba(0,0,0,.22);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-weight:700;font-size:.95rem;color:var(--navy)}
+  input,select,textarea{
+    font-family:inherit;font-size:1rem;color:var(--ink);
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fbfcfd;width:100%;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(14,159,138,.18);background:#fff;
+  }
+  textarea{resize:vertical;min-height:76px}
+  .dir-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dir-toggle>span{display:block;position:relative}
+  .dir-toggle input{position:absolute;opacity:0;pointer-events:none}
+  .dir-toggle label{
+    display:block;height:100%;
+    text-align:center;padding:12px 8px;border:1.5px solid var(--line);
+    border-radius:12px;cursor:pointer;font-weight:700;background:#fbfcfd;
+    transition:all .12s ease;
+  }
+  .dir-toggle input:checked + label{
+    border-color:var(--teal);background:#e8f5f2;color:var(--teal-dark);
+    box-shadow:0 0 0 3px rgba(14,159,138,.15);
+  }
+  .submit-btn{
+    width:100%;margin-top:20px;justify-content:center;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    color:#231a02;font-size:1.1rem;padding:15px;
+    box-shadow:0 10px 24px rgba(217,166,46,.4);
+  }
+  .form-note{margin-top:12px;text-align:center;color:var(--muted);font-size:.93rem}
+  .form-done{
+    display:none;margin-top:16px;background:#e8f5f2;border:1px solid #bfe6dd;
+    color:var(--teal-dark);font-weight:700;border-radius:12px;padding:13px 16px;text-align:center;
+  }
+
+  /* Footer */
+  footer{margin-top:64px;background:var(--navy);color:#b9d2de;padding:40px 0 96px}
+  .footer-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  footer .brand-name{color:#fff}
+  footer p{font-size:.95rem;max-width:36em;margin-top:10px}
+  .footer-links{display:flex;flex-direction:column;gap:8px;font-weight:600}
+  .footer-links a{color:#e6f2f7}
+  .footer-links a:hover{color:var(--gold-light)}
+  .copyright{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:.88rem;color:#8fb0c2}
+
+  /* Floating WhatsApp */
+  .wa-float{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:60px;height:60px;border-radius:50%;
+    background:#22b358;display:grid;place-items:center;
+    box-shadow:0 12px 28px rgba(34,179,88,.45);
+  }
+  .wa-float:active{transform:scale(.96)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .price-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .price-card.featured{transform:none}
+    .steps{grid-template-columns:1fr 1fr}
+    .booking{grid-template-columns:1fr;padding:34px 24px;gap:28px}
+    .rules-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .hero{padding:40px 0 46px}
+    h1{font-size:2rem}
+    .hero p.lead{font-size:1.04rem}
+    .ship-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .sec-head h2{font-size:1.6rem}
+    section{padding-top:44px}
+    .brand-sub{display:none}
+    .header-cta{padding:8px 15px;font-size:.9rem}
+    .hero-stats{gap:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2.5 12.5 21 3l-6.2 18-3.4-7.4L2.5 12.5Z" fill="#fff"/><path d="M11.4 13.6 21 3" stroke="#0b6e8c" stroke-width="1.4"/></svg>
+      </span>
+      <span>
+        <span class="brand-name en">Tokyo Bay Carry Express</span><br>
+        <span class="brand-sub">জাপান ↔ বাংলাদেশ পার্সেল সার্ভিস</span>
+      </span>
+    </a>
+    <a class="header-cta" href="#booking">বুকিং দিন</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot"></span> পরের শিপমেন্ট: ১৯ ও ২৪ ডিসেম্বর ২০২৬</span>
+      <h1>জাপান থেকে দেশে,<br>দেশ থেকে জাপানে —<br><span class="gold">নিরাপদে</span> <span class="teal">পার্সেল পাঠান</span></h1>
+      <p class="lead">ট্রাভেলারদের ব্যাগের খালি জায়গা দিয়ে আমরা আনা-নেওয়া করি। প্রতিটা পার্সেল খুলে চেক করে, ছবি রেখে তারপর পাঠানো হয় — যাতে আপনি নিশ্চিন্ত থাকেন।</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#booking">এখনই বুকিং দিন</a>
+        <a class="btn btn-wa" href="https://wa.me/818090946384" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          WhatsApp করুন
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">১,৫০০ টাকা</div><div class="lbl">প্রতি কেজি, দুই দিকেই</div></div>
+        <div><div class="num">সর্বনিম্ন ১ কেজি</div><div class="lbl">ছোট পার্সেলও চলবে</div></div>
+        <div><div class="num">ছবিসহ চেক</div><div class="lbl">প্রতিটা পার্সেল যাচাই করে</div></div>
+      </div>
+    </div>
+    <div class="route-card" aria-hidden="true">
+      <h3 class="en">JAPAN ⇄ BANGLADESH</h3>
+      <svg class="route-svg" viewBox="0 0 420 190" fill="none">
+        <path d="M52 148 C 150 40, 280 40, 368 118" stroke="#3fd6bd" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
+        <path d="M368 150 C 280 190, 140 190, 54 168" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" opacity=".85"/>
+        <g transform="translate(196,38) rotate(24)">
+          <path d="M0 10 34 0 22 26 15 15 0 10Z" fill="#ffffff"/>
+          <path d="M15 15 34 0" stroke="#0b6e8c" stroke-width="1.6"/>
+        </g>
+        <circle cx="52" cy="148" r="9" fill="#f2c14e"/>
+        <circle cx="52" cy="148" r="16" stroke="#f2c14e" stroke-opacity=".45" stroke-width="2"/>
+        <circle cx="368" cy="118" r="9" fill="#3fd6bd"/>
+        <circle cx="368" cy="118" r="16" stroke="#3fd6bd" stroke-opacity=".45" stroke-width="2"/>
+        <text x="52" y="182" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Anek Bangla,sans-serif">ঢাকা</text>
+        <text x="368" y="152" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Anek Bangla,sans-serif">জাপান</text>
+      </svg>
+      <p class="route-note">দুই দিকেই নিয়মিত শিপমেন্ট — তারিখ নিচে দেখুন</p>
+    </div>
+  </div>
+</div>
+
+<!-- Shipments -->
+<section id="shipments">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker en">Next Shipments</span>
+      <h2>পরের শিপমেন্টের তারিখ</h2>
+      <p>জায়গা সীমিত — আগেভাগে বুকিং দিয়ে রাখুন।</p>
+    </div>
+    <div class="ship-grid">
+      <div class="ship-card">
+        <div class="ship-route">ঢাকা <span class="arrow">→</span> জাপান</div>
+        <div class="ship-date">১৯ ডিসেম্বর <small>২০২৬</small></div>
+        <p class="ship-note">বাংলাদেশ থেকে জাপানে পাঠাতে চাইলে এখনই বুকিং দিন।</p>
+      </div>
+      <div class="ship-card gold-edge">
+        <div class="ship-route">জাপান <span class="arrow">→</span> বাংলাদেশ</div>
+        <div class="ship-date">২৪ ডিসেম্বর <small>২০২৬</small></div>
+        <p class="ship-note"><strong>২২ ডিসেম্বরের আগে</strong> পণ্য আমাদের Japan address-এ পৌঁছাতে হবে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prices -->
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker en">Price List</span>
+      <h2>দাম একদম পরিষ্কার</h2>
+      <p>লুকানো কোনো চার্জ নেই। দেশের ভেতরের কুরিয়ার চার্জ শুধু আলাদা।</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="#0b7d6c" stroke-width="1.8"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="#0b7d6c" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>মোবাইল ফোন</h3>
+        <div class="price-amount">¥6,000 <small>থেকে</small></div>
+        <ul>
+          <li>Android ফোন — ¥6,000</li>
+          <li>iPhone — ¥7,500</li>
+          <li>Customs ও taxসহ</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <span class="price-tag">সবচেয়ে জনপ্রিয়</span>
+        <div class="price-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 21 7.5v9L12 21.2 3 16.5v-9L12 2.8Z" stroke="#f2c14e" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9.2" stroke="#f2c14e" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>সাধারণ পার্সেল</h3>
+        <div class="price-amount">১,৫০০ টাকা <small>/ কেজি</small></div>
+        <ul>
+          <li>জাপান → বাংলাদেশ ও বাংলাদেশ → জাপান, দুই দিকেই একই রেট</li>
+          <li>সর্বনিম্ন ১ কেজি</li>
+          <li>৩ কেজির কম হলে অতিরিক্ত ১,৫০০</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M10.5 3.5h3M12 3.5v3" stroke="#0b7d6c" stroke-width="1.8" stroke-linecap="round"/><path d="M9 6.5h6l1 3v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l1-3Z" stroke="#0b7d6c" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5M9.5 13.5h5" stroke="#0b7d6c" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>ওষুধ</h3>
+        <div class="price-amount">৫০০ টাকা <small>/ 100g</small></div>
+        <ul>
+          <li>বাংলাদেশ → জাপান</li>
+          <li>Prescription অবশ্যই লাগবে</li>
+          <li>Prescription ছাড়া ওষুধ নেওয়া হয় না</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker en">How It Works</span>
+      <h2>কীভাবে পাঠাবেন</h2>
+      <p>মাত্র চার ধাপে আপনার পার্সেল পৌঁছে যাবে।</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">১</div>
+        <h3>বুকিং দিন</h3>
+        <p>নিচের form-এ নাম, নম্বর আর কী পাঠাবেন লিখে বুকিং দিন। আমরাই যোগাযোগ করে নিশ্চিত করব।</p>
+      </div>
+      <div class="step">
+        <div class="step-num">২</div>
+        <h3>আমাদের ঠিকানায় পাঠান</h3>
+        <p>পণ্য আগে যে দেশ থেকে পাঠাচ্ছেন, সেই দেশের আমাদের address-এ পাঠিয়ে দিন।</p>
+      </div>
+      <div class="step">
+        <div class="step-num">৩</div>
+        <h3>চেক ও ছবি</h3>
+        <p>প্রতিটা পার্সেল খুলে চেক করে, ছবি রেখে তারপর শিপমেন্টে দেওয়া হয়।</p>
+      </div>
+      <div class="step">
+        <div class="step-num">৪</div>
+        <h3>বাড়িতে ডেলিভারি</h3>
+        <p>পৌঁছানোর পর কুরিয়ারে আপনার ঠিকানায় পাঠানো হয়। ঢাকায় হোম ডেলিভারি, অথবা উত্তরা থেকে নিজে নিতে পারবেন। দেশের ভেতরের কুরিয়ার চার্জ আপনার।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rules -->
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker en">Rules</span>
+      <h2>যা জানা জরুরি</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rules-card">
+        <h3>যা নেওয়া হয় না</h3>
+        <ul>
+          <li class="no">মাংস বা মাংসের খাবার</li>
+          <li class="no">তাজা ফল</li>
+          <li class="no">নগদ টাকা ও সোনা</li>
+          <li class="no">আগে না জিজ্ঞেস করে ওষুধ</li>
+          <li class="no">সিল করা প্যাকেট</li>
+          <li class="no">বিক্রির জন্য একই জিনিস অনেকগুলো</li>
+          <li class="yes">আচার ও শুঁটকি চলবে</li>
+        </ul>
+      </div>
+      <div class="trust-card">
+        <h3>Safe parcels start with honest checking.</h3>
+        <p>আমরা প্রতিটা পার্সেল খুলে দেখে, ছবি রেখে পাঠাই। এতে আপনার জিনিসও নিরাপদ থাকে, আমরাও নিশ্চিন্ত থাকি।</p>
+        <p>কোনো জিনিস নিয়ে সন্দেহ থাকলে বুকিংয়ের আগে WhatsApp-এ জিজ্ঞেস করে নিন — আমরা পরিষ্কার করে বলে দেব।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="booking" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="booking">
+      <div>
+        <h2>বুকিং দিন,<br>বাকিটা আমাদের দায়িত্ব</h2>
+        <p class="lead">Form-টা পূরণ করে দিন। বুকিং দিলে আমরা যোগাযোগ করে সব নিশ্চিত করব — দাম, ঠিকানা আর তারিখসহ।</p>
+        <ul class="booking-points">
+          <li>কোনো অগ্রিম টাকা লাগে না বুকিংয়ে</li>
+          <li>দাম আগেই পরিষ্কার করে জানিয়ে দেওয়া হয়</li>
+          <li>চাইলে Facebook Page-এও বুকিং দিতে পারেন</li>
+        </ul>
+        <div class="booking-alt">
+          <a class="btn btn-wa" href="https://wa.me/818090946384" target="_blank" rel="noopener">WhatsApp: +81 80-9094-6384</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61590126039917" target="_blank" rel="noopener">Facebook Page</a>
+        </div>
+      </div>
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">আপনার নাম</label>
+            <input id="f-name" name="name" type="text" placeholder="নাম লিখুন" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-phone">ফোন / WhatsApp নম্বর</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="+81 ..." autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label>কোন দিকে পাঠাবেন?</label>
+            <div class="dir-toggle">
+              <span>
+                <input type="radio" id="dir-jb" name="direction" value="Japan to Bangladesh" checked>
+                <label for="dir-jb">জাপান → বাংলাদেশ</label>
+              </span>
+              <span>
+                <input type="radio" id="dir-bj" name="direction" value="Bangladesh to Japan">
+                <label for="dir-bj">বাংলাদেশ → জাপান</label>
+              </span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-item">কী পাঠাবেন?</label>
+            <input id="f-item" name="item" type="text" placeholder="যেমন: কাপড়, ফোন, খাবার">
+          </div>
+          <div class="field">
+            <label for="f-weight">আনুমানিক ওজন</label>
+            <input id="f-weight" name="weight" type="text" placeholder="যেমন: ২ কেজি">
+          </div>
+          <div class="field full">
+            <label for="f-address">ডেলিভারির ঠিকানা</label>
+            <textarea id="f-address" name="address" placeholder="যেখানে পৌঁছে দিতে হবে, সেই ঠিকানা লিখুন"></textarea>
+          </div>
+        </div>
+        <button class="btn submit-btn" type="submit">WhatsApp-এ বুকিং পাঠান</button>
+        <p class="form-note">বাটনে চাপ দিলে WhatsApp খুলবে, আপনার তথ্যসহ মেসেজ তৈরি থাকবে — শুধু Send চাপলেই বুকিং আমাদের কাছে পৌঁছাবে। তারপর আমরা যোগাযোগ করে নিশ্চিত করব।</p>
+        <div class="form-done" id="form-done">ধন্যবাদ! WhatsApp-এ মেসেজটা Send করে দিন, আমরা শীঘ্রই যোগাযোগ করব ইনশাআল্লাহ।</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name en" style="font-weight:800;font-size:1.05rem">Tokyo Bay Carry Express</span>
+        <p>জাপান ↔ বাংলাদেশ পার্সেল সার্ভিস। ট্রাভেলারদের ব্যাগের খালি জায়গা দিয়ে নিরাপদে আনা-নেওয়া করি, প্রতিটা পার্সেল চেক ও ছবিসহ।</p>
+      </div>
+      <div class="footer-links">
+        <a href="#shipments">শিপমেন্টের তারিখ</a>
+        <a href="#prices">দাম</a>
+        <a href="#booking">বুকিং</a>
+        <a href="https://wa.me/818090946384" target="_blank" rel="noopener">WhatsApp: +81 80-9094-6384</a>
+        <a href="https://www.facebook.com/profile.php?id=61590126039917" target="_blank" rel="noopener">Facebook Page</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Tokyo Bay Carry Express · tokyobay.dorzas.com</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/818090946384" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+</a>
+
+<script>
+  // Booking form -> WhatsApp with prefilled details (no backend needed).
+  document.getElementById('booking-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = function (id) { return document.getElementById(id).value.trim(); };
+    var dirEl = document.querySelector('input[name="direction"]:checked');
+    var direction = dirEl && dirEl.value === 'Bangladesh to Japan'
+      ? 'বাংলাদেশ → জাপান' : 'জাপান → বাংলাদেশ';
+    var lines = [
+      'আসসালামু আলাইকুম, আমি Tokyo Bay Carry Express-এ বুকিং দিতে চাই।',
+      '',
+      'নাম: ' + (val('f-name') || '-'),
+      'ফোন/WhatsApp: ' + (val('f-phone') || '-'),
+      'দিক: ' + direction,
+      'কী পাঠাব: ' + (val('f-item') || '-'),
+      'আনুমানিক ওজন: ' + (val('f-weight') || '-'),
+      'ডেলিভারির ঠিকানা: ' + (val('f-address') || '-')
+    ];
+    var url = 'https://wa.me/818090946384?text=' + encodeURIComponent(lines.join('\n'));
+    var done = document.getElementById('form-done');
+    done.style.display = 'block';
+    window.open(url, '_blank');
+  });
+</script>
+</body>
+</html>
