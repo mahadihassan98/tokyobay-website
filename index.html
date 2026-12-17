@@ -275,6 +275,25 @@
     color:var(--teal-dark);font-weight:700;border-radius:12px;padding:13px 16px;text-align:center;
   }
 
+  /* Luggage space */
+  .space{
+    margin-top:56px;
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    padding:44px 40px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;
+    position:relative;overflow:hidden;
+  }
+  .space::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--gold-light),var(--gold))}
+  .space h2{font-size:1.9rem;font-weight:800;line-height:1.3;color:var(--navy)}
+  .space .lead{color:var(--muted);margin-top:12px}
+  .space-points{list-style:none;margin-top:22px}
+  .space-points li{padding:6px 0 6px 30px;position:relative;color:#33454f}
+  .space-points li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}
+  .space form{box-shadow:none;border:1px solid var(--line);padding:0;border:none}
+  @media (max-width:900px){
+    .space{grid-template-columns:1fr;padding:34px 24px;gap:28px}
+  }
+
   /* Footer */
   footer{margin-top:64px;background:var(--navy);color:#b9d2de;padding:40px 0 96px}
   .footer-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
@@ -348,6 +367,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           WhatsApp করুন
         </a>
+        <a class="btn btn-ghost" href="#luggage-space">লাগেজে খালি জায়গা আছে?</a>
       </div>
       <div class="hero-stats">
         <div><div class="num">১,৫০০ টাকা</div><div class="lbl">প্রতি কেজি, দুই দিকেই</div></div>
@@ -572,6 +592,60 @@
   </div>
 </section>
 
+<!-- Luggage space -->
+<section id="luggage-space" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="space">
+      <div>
+        <span class="sec-kicker en">Sell Your Luggage Space</span>
+        <h2>আপনার লাগেজে<br>খালি জায়গা আছে?</h2>
+        <p class="lead">জাপান ↔ বাংলাদেশ যাতায়াতের সময় লাগেজের খালি জায়গাটা ফেলে না রেখে আমাদের মাধ্যমে বিক্রি করতে পারেন। আমরা পার্সেল মিলিয়ে দেব, আপনি আয় করবেন।</p>
+        <ul class="space-points">
+          <li>যাত্রার তারিখ আর কত কেজি খালি আছে জানালেই হবে</li>
+          <li>পার্সেল আমরা চেক করে, ছবি রেখে আপনার হাতে দেব</li>
+          <li>শর্ত ও বিস্তারিত জানতে যোগাযোগ করুন — আমরা বুঝিয়ে দেব</li>
+        </ul>
+      </div>
+      <form id="space-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-name">আপনার নাম</label>
+            <input id="s-name" name="name" type="text" placeholder="নাম লিখুন" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="s-phone">ফোন / WhatsApp নম্বর</label>
+            <input id="s-phone" name="phone" type="tel" placeholder="+81 ..." autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label>কোন দিকে যাচ্ছেন?</label>
+            <div class="dir-toggle">
+              <span>
+                <input type="radio" id="sdir-jb" name="space-direction" value="Japan to Bangladesh" checked>
+                <label for="sdir-jb">জাপান → বাংলাদেশ</label>
+              </span>
+              <span>
+                <input type="radio" id="sdir-bj" name="space-direction" value="Bangladesh to Japan">
+                <label for="sdir-bj">বাংলাদেশ → জাপান</label>
+              </span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="s-date">যাত্রার তারিখ</label>
+            <input id="s-date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="s-kg">কত কেজি খালি জায়গা?</label>
+            <input id="s-kg" name="kg" type="text" placeholder="যেমন: ১০ কেজি">
+          </div>
+        </div>
+        <button class="btn submit-btn" type="submit">WhatsApp-এ জানান</button>
+        <p class="form-note">বাটনে চাপ দিলে WhatsApp খুলবে, আপনার তথ্যসহ মেসেজ তৈরি থাকবে — শুধু Send চাপলেই আমরা পেয়ে যাব। তারপর যোগাযোগ করে বিস্তারিত জানিয়ে দেব।</p>
+        <div class="form-done" id="space-done">ধন্যবাদ! WhatsApp-এ মেসেজটা Send করে দিন, আমরা শীঘ্রই যোগাযোগ করব ইনশাআল্লাহ।</div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -583,11 +657,12 @@
         <a href="#shipments">শিপমেন্টের তারিখ</a>
         <a href="#prices">দাম</a>
         <a href="#booking">বুকিং</a>
+        <a href="#luggage-space">লাগেজের খালি জায়গা বিক্রি</a>
         <a href="https://wa.me/818090946384" target="_blank" rel="noopener">WhatsApp: +81 80-9094-6384</a>
         <a href="https://www.facebook.com/profile.php?id=61590126039917" target="_blank" rel="noopener">Facebook Page</a>
       </div>
     </div>
-    <div class="copyright">© 2026 Tokyo Bay Carry Express · tokyobay.dorzas.com</div>
+    <div class="copyright">© 2026 Tokyo Bay Carry Express. All rights reserved. · tokyobay.dorzas.com</div>
   </div>
 </footer>
 
@@ -615,6 +690,28 @@
     ];
     var url = 'https://wa.me/818090946384?text=' + encodeURIComponent(lines.join('\n'));
     var done = document.getElementById('form-done');
+    done.style.display = 'block';
+    window.open(url, '_blank');
+  });
+
+  // Luggage-space form -> WhatsApp with prefilled details (no backend needed).
+  document.getElementById('space-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = function (id) { return document.getElementById(id).value.trim(); };
+    var dirEl = document.querySelector('input[name="space-direction"]:checked');
+    var direction = dirEl && dirEl.value === 'Bangladesh to Japan'
+      ? 'বাংলাদেশ → জাপান' : 'জাপান → বাংলাদেশ';
+    var lines = [
+      'আসসালামু আলাইকুম, আমি লাগেজের খালি জায়গা বিক্রি করতে চাই।',
+      '',
+      'নাম: ' + (val('s-name') || '-'),
+      'ফোন/WhatsApp: ' + (val('s-phone') || '-'),
+      'দিক: ' + direction,
+      'যাত্রার তারিখ: ' + (val('s-date') || '-'),
+      'খালি জায়গা: ' + (val('s-kg') || '-')
+    ];
+    var url = 'https://wa.me/818090946384?text=' + encodeURIComponent(lines.join('\n'));
+    var done = document.getElementById('space-done');
     done.style.display = 'block';
     window.open(url, '_blank');
   });
