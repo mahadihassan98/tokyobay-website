@@ -137,6 +137,33 @@
   .ship-date small{font-size:.95rem;font-weight:600;color:var(--muted)}
   .ship-note{margin-top:8px;color:var(--muted);font-size:.98rem}
   .ship-note strong{color:var(--red);font-weight:700}
+  .deadline-notice{
+    margin-top:18px;
+    background:linear-gradient(180deg,#fff8e6,#fff1cf);
+    border:1.5px solid var(--gold);
+    border-left:6px solid var(--gold);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px 22px;
+    color:#4a3803;
+    font-size:1.02rem;
+    line-height:1.65;
+  }
+  .deadline-notice strong{color:#7a5600;font-weight:800}
+  .deadline-notice .deadline-dates{display:block;margin-top:8px;font-weight:700;color:var(--navy)}
+  .deadline-notice .deadline-dates strong{color:var(--red)}
+  .form-deadline{
+    background:linear-gradient(180deg,#fff8e6,#fff1cf);
+    border:1.5px solid var(--gold);
+    border-radius:12px;
+    padding:11px 14px;
+    margin-bottom:18px;
+    color:#4a3803;
+    font-size:.95rem;
+    font-weight:600;
+    line-height:1.55;
+  }
+  .form-deadline strong{color:#7a5600;font-weight:800}
 
   /* Price cards */
   .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -445,6 +472,11 @@
         <p class="ship-note"><strong>২২ ডিসেম্বরের আগে</strong> পণ্য আমাদের Japan address-এ পৌঁছাতে হবে।</p>
       </div>
     </div>
+    <div class="deadline-notice" role="note">
+      ⚠️ <strong>শিপমেন্টের ২ দিন আগেই মাল আমাদের ঠিকানায় পৌঁছাতে হবে।</strong>
+      আমরা শিপমেন্টের ২ দিন আগে প্যাকিং শেষ করে ফেলি, তাই এরপর আর মাল নেওয়া হয় না।
+      <span class="deadline-dates">১৯ ডিসেম্বরের শিপমেন্ট → মাল পৌঁছাতে হবে <strong>১৭ ডিসেম্বরের মধ্যে</strong> &nbsp;·&nbsp; ২৪ ডিসেম্বরের শিপমেন্ট → মাল পৌঁছাতে হবে <strong>২২ ডিসেম্বরের মধ্যে</strong></span>
+    </div>
   </div>
 </section>
 
@@ -578,6 +610,7 @@
         </div>
       </div>
       <form id="booking-form" novalidate>
+        <p class="form-deadline">⚠️ <strong>মনে রাখুন:</strong> শিপমেন্টের ২ দিন আগেই মাল আমাদের ঠিকানায় পৌঁছাতে হবে — এরপর আর মাল নেওয়া হয় না।</p>
         <div class="form-grid">
           <div class="field">
             <label for="f-name">আপনার নাম</label>
